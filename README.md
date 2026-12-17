@@ -36,5 +36,5 @@ TBOT_ROOT=tests/fixtures/unit_repo TBOT_WEB_PORT=18420 uv run tbot-web   # http:
 
 ## More
 
-Rules, repository map and checks: [AGENTS.md](AGENTS.md). Procedures:
+Rules and checks: [AGENTS.md](AGENTS.md). The unit repo contract and procedures:
 [docs/CONSOLE.md](docs/CONSOLE.md).
