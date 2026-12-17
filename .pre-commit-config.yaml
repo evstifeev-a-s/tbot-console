@@ -30,12 +30,6 @@ repos:
         language: system
         files: ^src/.*\.py$
         pass_filenames: false
-      - id: docs-gate
-        name: docs gate (README coverage, links, AGENTS.md adapters)
-        entry: python3 scripts/check_docs.py
-        language: system
-        files: ^(src/.*\.py|.*\.md)$
-        pass_filenames: false
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: "0.35.0"

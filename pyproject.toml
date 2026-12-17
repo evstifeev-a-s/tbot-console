@@ -37,7 +37,7 @@ dev = [
 
 [tool.ruff]
 target-version = "py315"
-per-file-target-version = { "scripts/check_docs.py" = "py39", "scripts/check_innerhtml_baseline.py" = "py39" }
+per-file-target-version = { "scripts/check_innerhtml_baseline.py" = "py39" }
 line-length = 100
 src = ["src"]
 exclude = [

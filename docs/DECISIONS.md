@@ -41,7 +41,7 @@ words, what it supersedes, and where it is enforced.
 - Supersedes: —
 - Enforced in: `src/tbot_console/connectors/ibkr/orders.py` (`plan_bracket`),
   `tests/unit/connectors/ibkr/test_trader.py::test_the_first_target_lifts_only_its_own_stop`;
-  detail in [connectors/ibkr/README.md](../src/tbot_console/connectors/ibkr/README.md).
+  the IBKR facts behind it in [NOTES.md](NOTES.md) ("IBKR: orders").
 
 ## 2026-10-15 — A per-unit live-trading switch, set only by the console
 
