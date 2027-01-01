@@ -24,32 +24,22 @@ export function el(html) {
   return /** @type {HTMLElement} */ (template.content.firstElementChild);
 }
 
-const dtf = new Intl.DateTimeFormat("ru-RU", {
-  day: "2-digit",
-  month: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-});
-
-const dtfFull = new Intl.DateTimeFormat("ru-RU", {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-});
-
-export function fmtTime(ts) {
-  if (!ts) return "—";
-  return dtf.format(new Date(ts * 1000));
+/** @param {Intl.DateTimeFormatOptions} [more] */
+function timeFormatter(more) {
+  const format = new Intl.DateTimeFormat("ru-RU", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    ...more,
+  });
+  return (ts) => (ts ? format.format(new Date(ts * 1000)) : "—");
 }
 
-export function fmtTimeFull(ts) {
-  if (!ts) return "—";
-  return dtfFull.format(new Date(ts * 1000));
-}
+export const fmtTime = timeFormatter();
+
+export const fmtTimeFull = timeFormatter({ year: "numeric" });
 
 export function fmtDuration(seconds) {
   if (!Number.isFinite(seconds) || seconds <= 0) return "—";

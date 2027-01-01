@@ -76,11 +76,10 @@ TBOT_ROOT=tests/fixtures/unit_repo TBOT_WEB_PORT=18420 uv run tbot-web   # demo 
 
 ## Definition of done
 
-1. `uv run pytest tests/unit`, `uv run mypy src/`, `uv run ruff check src/ tests/`,
-   `uv run ruff format --check src/ tests/` are green.
-2. If `web/static/` changed: `npm test`, `npm run test:coverage`, `npm run typecheck`,
-   `npm run lint`, `python3 scripts/check_innerhtml_baseline.py`; if the shell, a route or the
-   registry changed, also `npx playwright test`.
-3. A change to the unit repo contract updates `docs/CONSOLE.md` in the same commit.
-4. Commit to the task's branch, made with `git switch -c <b> --no-track origin/main`. Push and open
+1. `tools/check` passes; what it runs is in `checks.toml`. Without the shared checks, as on another computer:
+   `uv run pytest tests/unit`, `uv run mypy src/`, `uv run ruff check src/ tests/`, `uv run ruff format --check src/ tests/`;
+   if `web/static/` changed, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
+   `python3 scripts/check_innerhtml_baseline.py`; if the shell, a route or the registry changed, `npx playwright test`.
+2. A change to the unit repo contract updates `docs/CONSOLE.md` in the same commit.
+3. Commit to the task's branch, made with `git switch -c <b> --no-track origin/main`. Push and open
    PRs only when asked.
