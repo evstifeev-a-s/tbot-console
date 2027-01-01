@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { esc, fmtCount, fmtDuration, fmtNum, fmtPrice, fmtUsd, pnlClass } from "./util.js";
+import {
+  esc,
+  fmtCount,
+  fmtDuration,
+  fmtNum,
+  fmtPrice,
+  fmtTime,
+  fmtTimeFull,
+  fmtUsd,
+  pnlClass,
+} from "./util.js";
 
 describe("esc", () => {
   it("экранирует все пять опасных символов", () => {
@@ -18,6 +28,22 @@ describe("esc", () => {
     assert.equal(esc(null), "");
     assert.equal(esc(undefined), "");
     assert.equal(esc(42), "42");
+  });
+});
+
+describe("fmtTime и fmtTimeFull", () => {
+  const noon = new Date(2026, 2, 9, 12, 5, 7).getTime() / 1000;
+
+  it("секунды от эпохи → местные дата и время, полный вид с годом", () => {
+    assert.equal(fmtTime(noon), "09.03, 12:05:07");
+    assert.equal(fmtTimeFull(noon), "09.03.2026, 12:05:07");
+  });
+
+  it("нет времени → тире", () => {
+    for (const none of [0, null, undefined]) {
+      assert.equal(fmtTime(none), "—");
+      assert.equal(fmtTimeFull(none), "—");
+    }
   });
 });
 
