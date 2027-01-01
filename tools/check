@@ -1,8 +1,8 @@
 #!/bin/sh
 # Every check of this project, one entry: "tools/check --help". The checks are shared by several projects; this file only
 # pins their version, and the commit is the digest of all their files. What they must know of this project: checks.toml.
-version=v1.0.1
-commit=aceab89a3c93d753dc63bb82280d49c6bd55f988
+version=v1.0.2
+commit=4c369e7851d07914f486c4dbb5ea97a0452b0315
 PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 export PATH
 home="${CHECKS_HOME:-$HOME/.cache/checks}/$commit"
