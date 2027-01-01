@@ -1,8 +1,8 @@
 #!/bin/sh
 # Every check of this project, one entry: "tools/check --help". The checks are shared by several projects; this file only
 # pins their version, and the commit is the digest of all their files. What they must know of this project: checks.toml.
-version=v1.0.3
-commit=4aaf0c59013e54d12607b34c6db5ceed30fac38c
+version=v1.0.5
+commit=f007492aee705afc11d9237c42eb1a78d25ee115
 PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 export PATH
 home="${CHECKS_HOME:-$HOME/.cache/checks}/$commit"
@@ -20,7 +20,7 @@ if [ ! -d "$home" ]; then
     exit 1
   fi
 fi
-if [ "$(there -C "$home" rev-parse HEAD)" != "$commit" ] || [ -n "$(there -C "$home" status --porcelain)" ]; then
+if [ "$(there -C "$home" rev-parse HEAD)" != "$commit" ] || [ -n "$(there -C "$home" status --porcelain --ignored --untracked-files=all)" ]; then
   echo "$home is not the pinned version $version. Delete it, and it will be fetched again." >&2
   exit 1
 fi

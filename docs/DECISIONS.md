@@ -7,7 +7,8 @@ words, what it supersedes, and where it is enforced.
 
 - Decision: the checks that ran on GitHub, and more, run on the operator's computer with one command, `tools/check`. They live
   in a repository of their own; this one pins an exact version and takes a newer one only as a change of its own, with his
-  yes. Old flaws stop nothing and are removed in separate work; new ones do. The workflows on GitHub stay as they are.
+  yes. Old flaws stop nothing and are removed in separate work; new ones do. The
+  workflows on GitHub check the same as before; the actions and `uv` in them are pinned to exact versions.
 - Why: a check must not depend on GitHub being able to run it, and copied settings drift apart.
 - Operator's words: «Я хочу это переиспользовать и в других проектах (и саму настройку pipeline и её запуск локально)»
 - Supersedes: —
