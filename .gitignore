@@ -15,3 +15,6 @@ playwright-report/
 .env
 .env.*
 !.env.example
+
+# tools/check: logs and what it remembers
+.local/

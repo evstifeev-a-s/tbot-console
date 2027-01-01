@@ -1,0 +1,92 @@
+# What the shared checks (tools/check) must know about this project. They live in the repository "checks" beside this one,
+# its sample/checks.toml shows every setting. Linters and types run from this project's own lock files, through pre-commit.
+main = "origin/main"
+judges = ["scripts/check_innerhtml_baseline.py", "src/tbot_console/web/static/js/require-tests.mjs"]
+built_in = ["secrets", "weakening", "clones", "shell", "workflows", "packages", "holes", "proof", "coverage"]
+tests = ["tests/", "src/tbot_console/web/static/js/"]
+after = { coverage = ["unit", "js-unit"] }
+
+[env]
+UV_NO_SYNC = "1"  # set up once, below; steps run side by side
+
+[setup]
+run = ["uv sync --locked --all-groups --all-extras", "npm ci --prefer-offline --no-audit --no-fund"]
+needs = ["deps"]
+makes = [".venv", "node_modules"]
+
+[limits]
+never_in_git = [".sqlite", ".db", ".pem", ".key", ".p12", ".pfx", ".env"]
+package_age_days = 7
+
+[clones]  # only new copies stop anything; all of them: tools/check --only clones --strict
+tokens = 100
+dirs = ["src", "scripts"]
+ignore = ["**/node_modules/**", "**/vendor/**"]
+
+[coverage]
+reports = ["coverage.xml", ".local/check/js.info"]
+whole_with = 2
+source = ["src/"]
+of = [".py", ".js"]
+without_lines = ["src/tbot_console/web/static/vendor/*", "*.test.js"]
+changed = 80
+total = 96
+
+[proof]  # a commit called "Fix ..." brings a test that fails on the old code
+folders = ["tests"]
+links = ["node_modules"]
+by = [
+  { tests = ["tests/unit/*.py"], run = ["{now}/.venv/bin/python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--no-cov"], env = { PYTHONPATH = "{old}/src" } },
+  { tests = ["src/tbot_console/web/static/js/*.test.js"], run = ["node", "--test"] },
+]
+
+[areas]  # the first match decides; a path nobody thought of runs everything
+"docs/*" = ["text"]
+"*.md" = ["text"]
+".claude/*" = ["text"]
+".gitignore" = ["text"]
+"src/tbot_console/web/static/*" = ["js", "code", "smoke"]
+"src/*" = ["py", "code", "smoke"]
+"tests/web/*" = ["smoke", "code"]
+"tests/*" = ["py", "code", "smoke"]
+"playwright.config.js" = ["smoke"]
+"scripts/*" = ["py", "js"]
+"uv.lock" = ["py", "deps", "smoke"]
+"package*.json" = ["js", "deps", "smoke"]
+"jsconfig.json" = ["js"]
+"biome.json" = ["js"]
+".github/*" = ["workflow"]
+
+[step.lint]
+why = "the hooks of pre-commit: layout, faults, types"
+run = ["uv run pre-commit run --show-diff-on-failure --files {files:*}"]
+staged = ["uv run pre-commit run"]
+level = "staged"
+cores = 2
+
+[step.unit]
+why = "Python tests"
+run = ["uv run pytest tests/unit"]
+needs = ["py"]
+cores = 3
+says = "^=+ (.*passed.*) in .*=+$"
+
+[step.js-unit]
+why = "tests of the pages, with the branch coverage gate"
+run = [
+  "npm test",
+  "npm run test:coverage",
+  "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=.local/check/js.info --test-coverage-include='src/tbot_console/web/static/js/**' --test-coverage-exclude='**/*.test.js' 'src/tbot_console/web/static/js/**/*.test.js'",
+]
+needs = ["js"]
+cores = 2
+says = "^. (pass .*)$"
+
+[step.smoke]
+why = "the console in Chrome, on the made-up unit repository"
+run = ["npx playwright test"]
+env = { CI = "1", PLAYWRIGHT_CHANNEL = "chrome" }  # CI: never reuse a server that already listens there
+needs = ["smoke"]
+alone = "port 18799"
+cores = 3
+says = "^ *(.* passed.*)$"

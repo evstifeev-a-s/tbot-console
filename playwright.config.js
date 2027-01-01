@@ -12,7 +12,12 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], channel: process.env.PLAYWRIGHT_CHANNEL },
+    },
+  ],
   webServer: {
     command: "uv run tbot-web",
     env: { TBOT_ROOT: "tests/fixtures/unit_repo", TBOT_WEB_PORT: String(PORT), TBOT_WEB_TOKEN: "" },
