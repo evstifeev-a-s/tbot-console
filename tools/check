@@ -1,8 +1,8 @@
 #!/bin/sh
 # Every check of this project, one entry: "tools/check --help". The checks are shared by several projects; this file only
 # pins their version, and the commit is the digest of all their files. What they must know of this project: checks.toml.
-version=v1.0.2
-commit=4c369e7851d07914f486c4dbb5ea97a0452b0315
+version=v1.0.3
+commit=4aaf0c59013e54d12607b34c6db5ceed30fac38c
 PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 export PATH
 home="${CHECKS_HOME:-$HOME/.cache/checks}/$commit"
@@ -12,7 +12,8 @@ if [ ! -d "$home" ]; then
   beside="$(cd "$(git rev-parse --git-common-dir)/../.." && pwd)/checks"
   mkdir -p "$(dirname "$home")"
   if there clone -q "${CHECKS_SOURCE:-$beside}" "$home.$$" && there -C "$home.$$" checkout -q --detach "$commit"; then
-    mv "$home.$$" "$home"
+    # Another project may have fetched it meanwhile. "mv" would put this copy inside that one; a rename refuses.
+    python3 -c "import os, sys; os.rename(*sys.argv[1:])" "$home.$$" "$home" 2>/dev/null || rm -rf "$home.$$"
   else
     rm -rf "$home.$$"
     echo "The shared checks $version are neither on this computer nor at ${CHECKS_SOURCE:-$beside}" >&2
