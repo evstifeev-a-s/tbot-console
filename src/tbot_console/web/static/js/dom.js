@@ -21,6 +21,16 @@ export function h(tag, props, ...children) {
   return node;
 }
 
+/**
+ * Элемент разметки с этим `data-role`.
+ * @param {ParentNode} root
+ * @param {string} name
+ * @returns {HTMLElement}
+ */
+export function byRole(root, name) {
+  return /** @type {HTMLElement} */ (root.querySelector(`[data-role="${name}"]`));
+}
+
 export function replaceChildrenIfChanged(parent, nodes) {
   const current = parent.children;
   if (current.length === nodes.length && nodes.every((node, i) => current[i] === node)) return;
