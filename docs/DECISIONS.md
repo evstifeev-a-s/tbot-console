@@ -3,6 +3,16 @@
 The operator's decisions for this repo, newest first. Each entry: what was decided, why, his own
 words, what it supersedes, and where it is enforced.
 
+## 2026-12-31 — One command checks everything
+
+- Decision: the checks that ran on GitHub, and more, run on the operator's computer with one command, `tools/check`. They live
+  in a repository of their own; this one pins an exact version and takes a newer one only as a change of its own, with his
+  yes. Old flaws stop nothing and are removed in separate work; new ones do. The workflows on GitHub stay as they are.
+- Why: a check must not depend on GitHub being able to run it, and copied settings drift apart.
+- Operator's words: «Я хочу это переиспользовать и в других проектах (и саму настройку pipeline и её запуск локально)»
+- Supersedes: —
+- Enforced in: `tools/check`, `checks.toml`.
+
 ## 2026-10-15 — The console page shows the running console version
 
 - Decision: the console unit's processes page (`#/console/processes`) shows the `tbot-console`
