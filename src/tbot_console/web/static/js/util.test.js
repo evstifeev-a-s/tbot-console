@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  errorText,
   esc,
   fmtCount,
   fmtDuration,
@@ -9,6 +10,7 @@ import {
   fmtTime,
   fmtTimeFull,
   fmtUsd,
+  pageHead,
   pnlClass,
 } from "./util.js";
 
@@ -28,6 +30,35 @@ describe("esc", () => {
     assert.equal(esc(null), "");
     assert.equal(esc(undefined), "");
     assert.equal(esc(42), "42");
+  });
+});
+
+describe("errorText", () => {
+  it("берёт сообщение ошибки, а без него — саму ошибку", () => {
+    assert.equal(errorText(new Error("нет связи")), "нет связи");
+    assert.equal(errorText({ message: "нет связи" }), "нет связи");
+    assert.equal(errorText("нет связи"), "нет связи");
+    assert.equal(errorText(503), "503");
+  });
+
+  it("пустая ошибка или пустое сообщение → «неизвестная ошибка»", () => {
+    for (const empty of [null, undefined, "", new Error(""), { message: null }]) {
+      assert.equal(errorText(empty), "неизвестная ошибка");
+    }
+  });
+});
+
+describe("pageHead", () => {
+  it("заголовок и пояснение в обёртке страницы", () => {
+    assert.equal(
+      pageHead("demo-head", { title: "Демо", sub: "Пояснение" }),
+      '<div class="demo-head"><h2 class="view-title">Демо</h2><p class="view-sub">Пояснение</p></div>',
+    );
+  });
+
+  it("экранирует всё, что в него передали", () => {
+    const out = pageHead('a"b', { title: "<b>", sub: "<img src=x>" });
+    assert.ok(!/<b>|<img|a"b/.test(out));
   });
 });
 

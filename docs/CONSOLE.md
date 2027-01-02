@@ -63,17 +63,17 @@ switch is on; `TBOT_PORT`, `TBOT_UNIT`, `TBOT_ROOT` (its repo), `PYTHONUNBUFFERE
 
 **UI.** `js/units/<ui>/index.js` exports `createUnitUi(sdk)` (contract:
 `web/static/js/units/contract.d.ts`) and optionally `stylesheet`. It imports the shared helpers by
-relative path (`../../api.js`, `../../dom.js`, `../../util.js`, `../../tooltip.js`); the browser
-resolves them to the platform's files. A unit stylesheet prefixes every selector with the unit's
+relative path (`../../api.js`, `../../dom.js`, `../../util.js`, `../../tooltip.js`,
+`../../chart.js`); the browser resolves them to the platform's files. A unit stylesheet prefixes every selector with the unit's
 own class, never redefines `:root` tokens and adds no `innerHTML` sinks (build with `h()`/`el()`,
 `esc()`). Hints go in `data-tip`: native `title` is slow, self-dismisses and does not wrap Russian
 sentences. Charts use the vendored `LightweightCharts` global with `attributionLogo: false`; the
 shell's sidebar carries the TradingView attribution link instead, so keep it.
 
 **`tbot ui-links`** (run in the unit repo) symlinks `js/api.js`, `js/dom.js`, `js/util.js`,
-`js/tooltip.js`, `js/globals.d.ts`, `js/units/contract.d.ts`, `js/require-tests.mjs` to the installed
-package's `web/static/` files, so node, tsc and biome resolve the paths the browser uses. It refuses
-if git tracks any of them; the unit repo git-ignores exactly those seven. Where a symlink fails
+`js/tooltip.js`, `js/chart.js`, `js/globals.d.ts`, `js/units/contract.d.ts`, `js/require-tests.mjs`
+to the installed package's `web/static/` files, so node, tsc and biome resolve the paths the browser
+uses. It refuses if git tracks any of them; the unit repo git-ignores exactly those eight. Where a symlink fails
 (Windows without developer mode) it copies: rerun after every platform upgrade. Running a repo does
 not need it. A new helper is added to `control.cli.UI_LINKS` in a minor; renaming or removing an
 exported helper is a major.

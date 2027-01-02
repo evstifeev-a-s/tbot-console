@@ -12,6 +12,21 @@ export function esc(value) {
   );
 }
 
+/** Текст ошибки для страницы: её сообщение, сама она, если сообщения нет, или «неизвестная ошибка». */
+export function errorText(error) {
+  const message = error && typeof error === "object" && "message" in error ? error.message : error;
+  return String(message || "неизвестная ошибка");
+}
+
+/**
+ * HTML заголовка страницы со строкой пояснения под ним.
+ * @param {string} cls класс обёртки из стилей самой страницы
+ * @param {{ title: string, sub: string }} text
+ */
+export function pageHead(cls, { title, sub }) {
+  return `<div class="${esc(cls)}"><h2 class="view-title">${esc(title)}</h2><p class="view-sub">${esc(sub)}</p></div>`;
+}
+
 /**
  * Строит корневой элемент из HTML-строки. Вызывается только с разметкой,
  * дающей один корневой элемент, поэтому возвращаемый тип сужен до HTMLElement.

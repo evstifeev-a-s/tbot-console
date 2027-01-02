@@ -21,6 +21,7 @@ UI_LINKS = (
     "js/dom.js",
     "js/util.js",
     "js/tooltip.js",
+    "js/chart.js",
     "js/globals.d.ts",
     "js/units/contract.d.ts",
     "js/require-tests.mjs",
